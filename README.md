@@ -57,66 +57,78 @@ Este repositorio puede trabajar con:
 │   └── private/              # NO subir (ignorado)
 ├── outputs/                  # resultados intermedios (idealmente no versionar)
 └── reports/                  # informe(s) y tablas/figuras finales livianas
+```
 
-Reproducibilidad: Quickstart
-1) Crear entorno
+---
 
-Opción A: venv
+## Reproducibilidad: Quickstart
 
+### 1) Crear entorno
+
+**Opción A: venv**
+
+```bash
 python -m venv .venv
 # Windows:
 .venv\Scripts\activate
 # Mac/Linux:
 source .venv/bin/activate
+```
 
-2) Instalar dependencias
+### 2) Instalar dependencias
 
+```bash
 pip install -r requirements.txt
+```
 
-3) Ejecutar pipeline (sugerido)
+### 3) Ejecutar pipeline (sugerido)
 
 Notebooks en orden (ejemplo):
 
-    notebooks/01_ingesta_y_limpieza.ipynb
+- `notebooks/01_ingesta_y_limpieza.ipynb`
+- `notebooks/02_integracion.ipynb`
+- `notebooks/03_indices_y_features.ipynb`
+- `notebooks/04_modelos_y_resultados.ipynb`
 
-    notebooks/02_integracion.ipynb
+Si tienes scripts en `src/`, documenta aquí el comando principal. Ejemplo:
 
-    notebooks/03_indices_y_features.ipynb
-
-    notebooks/04_modelos_y_resultados.ipynb
-
-Si tienes scripts en src/, documenta aquí el comando principal. Ejemplo:
-
+```bash
 python -m src.pipeline --config configs/base.yml
+```
 
-Archivos grandes (Git LFS)
+---
+
+## Archivos grandes (Git LFS)
 
 Si vas a versionar datasets grandes (CSV/XLSX), habilita Git LFS:
 
+```bash
 git lfs install
 git lfs track "*.csv"
 git lfs track "*.xlsx"
 git add .gitattributes
 git commit -m "Configure Git LFS for datasets"
+```
 
-Limitaciones (resumen)
+---
 
-    La interpretación principal es diagnóstica (descriptiva/correlacional).
+## Limitaciones (resumen)
 
-    Cualquier ejercicio de “impacto” o cambio temporal debe leerse con cautela y depende de supuestos (p. ej., tendencias paralelas en DiD).
+- La interpretación principal es **diagnóstica** (descriptiva/correlacional).
+- Cualquier ejercicio de “impacto” o cambio temporal debe leerse con cautela y depende de supuestos (p. ej., tendencias paralelas en DiD).
+- Diferencias regionales e institucionales pueden estar afectadas por composición, tamaños muestrales y disponibilidad de covariables.
 
-    Diferencias regionales e institucionales pueden estar afectadas por composición, tamaños muestrales y disponibilidad de covariables.
+---
 
-Cómo citar
+## Cómo citar
 
 Si usas este repositorio, cita el proyecto así:
 
-APA
+**APA**  
+> Cifuentes, M. (2025). *Chile CTCI Gap Analysis (ANID): Diagnóstico reproducible de brechas* [Repositorio de software]. GitHub.
 
-    Cifuentes, M. (2025). Chile CTCI Gap Analysis (ANID): Diagnóstico reproducible de brechas [Repositorio de software]. GitHub.
-
-BibTeX
-
+**BibTeX**
+```bibtex
 @misc{chile_ctci_gap_analysis,
   author       = {Matías Cifuentes},
   title        = {Chile CTCI Gap Analysis (ANID)},
@@ -124,11 +136,12 @@ BibTeX
   publisher    = {GitHub},
   howpublished = {Repositorio de software}
 }
+```
 
-Contacto
+---
 
-    Autor: Matías Cifuentes
+## Contacto
 
-    Email: matcifuent@fen.uchile.cl
+- Autor: Matías Cifuentes  
+- Email: matcifuent@fen.uchile.cl
 
-::contentReference[oaicite:0]{index=0}
