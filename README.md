@@ -36,11 +36,6 @@ Este repositorio puede trabajar con:
 - `data/public/`: datos públicos (opcionalmente versionados).
 - `data/private/`: datos no versionados (ignorados por git).
 
-**Importante**
-- Si un archivo supera ~100 MB, usa **Git LFS** (ver “Archivos grandes”).
-- Si no quieres versionar datasets, deja `data/` fuera del repositorio y utiliza scripts de descarga/ingesta.
-
----
 
 ## Estructura del repositorio
 
