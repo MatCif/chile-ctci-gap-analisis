@@ -1,142 +1,91 @@
-# Chile CTCI Gap Analysis (ANID)
+# Brechas en el financiamiento público de ciencia en Chile (ANID 2016–2024)
 
-Diagnóstico reproducible de brechas en postulaciones y adjudicación de instrumentos ANID (Chile), integrando datos públicos y construyendo métricas/índices de capacidad institucional con desagregación territorial.
+[![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MatCif/chile-ctci-gap-analisis/blob/main/AFE_Entregable_v2.ipynb)
 
-> Nota: este repositorio prioriza reproducibilidad y transparencia. Los análisis inferenciales (p. ej., post-2019) se reportan como **exploratorios** y están sujetos a supuestos y chequeos de robustez.
+Código y datos del trabajo de grado *Análisis de brechas en Ciencia, Tecnología, Conocimiento e Innovación (CTCI) en Chile y propuestas basadas en análisis descriptivo e inferencial*, para optar al grado de Magíster en Analítica de Negocios de la Universidad de Chile (Facultad de Economía y Negocios, 2026). Profesor guía: Marcelo Olivares Acuña.
 
----
+## Pregunta
 
-## Objetivo
+¿Qué parte de las brechas en la adjudicación de fondos públicos de CTCI responde a diferencias previas de capacidad institucional, y qué parte podría asociarse a barreras persistentes por territorio o género?
 
-Este proyecto busca:
+El análisis integra microdatos de postulaciones y proyectos adjudicados de ANID con indicadores institucionales de CNED/SIES, y construye dos índices propios: el Índice de Capacidad Institucional (ICI) y el Índice de Potencial Académico (IPA).
 
-- Caracterizar brechas en resultados de financiamiento público (postulación vs adjudicación) por **género**, **área (STEM/no-STEM)**, **territorio** e **institución**.
-- Construir y documentar métricas/índices operativos (p. ej., capacidad institucional) para análisis comparado.
-- Proveer un pipeline reproducible para limpieza, integración y análisis.
+## Hallazgos principales
 
----
+- **Capacidad institucional:** es el factor que más pesa. En la descomposición de Mundlak, la capacidad histórica de cada institución se asocia fuertemente a los montos adjudicados (β ≈ 1,53, p < 0,001), mientras que las mejoras de un año a otro tienen un efecto pequeño y no significativo (β ≈ 0,11, p > 0,14). El patrón es consistente con dinámicas de ventaja acumulativa ("efecto Mateo").
+- **Territorio:** la ventaja de la Región Metropolitana pierde significancia al controlar por capacidad institucional (el coeficiente baja de 0,326 a 0,050). Aun así, algunas regiones muestran rezagos propios en la probabilidad de adjudicación, como Atacama (≈ −7,4 pp) y Los Lagos (≈ −3,6 pp).
+- **Género:** no se observa una brecha en el total (OR ≈ 0,99, no significativo en cuatro escenarios de robustez). En áreas STEM, las mujeres presentan una menor probabilidad de adjudicación (≈ −4,2 pp, p = 0,028). Entre quienes adjudican, los montos no son menores para las mujeres.
 
-## Alcance y enfoque metodológico
+Los resultados son asociaciones condicionadas y no efectos causales. El detalle de especificaciones, supuestos y pruebas de robustez está en el notebook y en el informe.
 
-- **Principal**: análisis **descriptivo** y **correlacional** (diagnóstico).
-- **Complementario**: modelos inferenciales (p. ej., GLM/LPM; pruebas de robustez).
-- **Exploratorio**: ejercicios tipo DiD/event study para periodos específicos cuando aplica (ver sección de limitaciones y supuestos en el informe).
-
----
-
-## Datos
-
-Este repositorio puede trabajar con:
-
-- Datos públicos (p. ej., planillas y series agregadas).
-- Extractos/archivos derivados generados por el pipeline.
-
-### Carpeta de datos
-
-- `data/public/`: datos públicos (opcionalmente versionados).
-- `data/private/`: datos no versionados (ignorados por git).
-
-
-## Estructura del repositorio
+## Contenido del repositorio
 
 ```text
 .
-├── README.md
+├── AFE_Entregable_v2.ipynb   # pipeline completo: carga, limpieza, EDA, índices, modelos y pruebas de hipótesis
+├── Public Data/              # datos de entrada (públicos)
 ├── requirements.txt
-├── .gitignore
-├── .gitattributes            # si usas Git LFS
-├── notebooks/                # notebooks de exploración / ejecución ordenada
-├── src/                      # funciones reutilizables (ETL, features, modelos)
-├── data/
-│   ├── public/               # datos públicos (opcional, versionado o con LFS)
-│   └── private/              # NO subir (ignorado)
-├── outputs/                  # resultados intermedios (idealmente no versionar)
-└── reports/                  # informe(s) y tablas/figuras finales livianas
+├── LICENSE
+└── README.md
 ```
 
----
+El notebook se ejecuta en orden y está organizado así:
 
-## Reproducibilidad: Quickstart
+1. Problema, objetivos e hipótesis
+2. Carga y preparación de datos
+3. Análisis exploratorio
+4. Preprocesamiento (limpieza, deflactación a pesos de 2024, llaves canónicas, auditoría)
+5. Definición formal de brechas e indicadores
+6. Análisis de brechas por género, región e institución
+7. Análisis estadísticos
+8. Pruebas de hipótesis (modelos logit y OLS con errores agrupados, Wild Cluster Bootstrap, descomposición de Mundlak)
 
-### 1) Crear entorno
+Las salidas intermedias (tablas y archivos CSV) se guardan en la carpeta `_salidas/`, que se crea al ejecutar.
 
-**Opción A: venv**
+## Datos
+
+| Archivo | Fuente | Contenido |
+|---|---|---|
+| `POSTULACIONES_2016_2024.csv` | ANID | 119.237 postulaciones: instrumento, estado, sexo, región, disciplina OCDE |
+| `BDH_HISTORICA.csv` | ANID | 44.143 proyectos adjudicados con montos |
+| `BDH_BECAS SCH.csv` | ANID | 17.615 becas adjudicadas |
+| `03_BaseINDICES_Indicadores (1).xlsx` | CNED / SIES | Indicadores institución–año: planta académica, infraestructura, acreditación, productividad |
+| `Cuadro_IPC CORREGIDO.xlsx` | INE / Banco Central | Serie IPC para expresar montos en pesos reales de 2024 |
+| `EST_REG_POB_TOT.xlsx` | INE | Población regional para indicadores per cápita |
+
+Todos los datos provienen de fuentes públicas. Las bases de ANID incluyen nombres de investigadores tal como los publica la propia agencia. Su uso queda sujeto a los términos de cada fuente.
+
+## Cómo ejecutarlo
+
+**En Google Colab:** usa el botón "Abrir en Colab" de arriba. La primera celda instala las dependencias y la segunda descarga este repositorio con los datos.
+
+**En tu computador (Python 3.12):**
 
 ```bash
+git clone https://github.com/MatCif/chile-ctci-gap-analisis.git
+cd chile-ctci-gap-analisis
 python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# Mac/Linux:
-source .venv/bin/activate
-```
-
-### 2) Instalar dependencias
-
-```bash
+source .venv/bin/activate        # en Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+jupyter notebook AFE_Entregable_v2.ipynb
 ```
 
-### 3) Ejecutar pipeline (sugerido)
+Ejecuta el notebook desde la carpeta raíz del repositorio para que encuentre `Public Data/`. Los gráficos guardados en el notebook están comprimidos para que GitHub pueda mostrarlo. Al ejecutarlo se generan en resolución completa.
 
-Notebooks en orden (ejemplo):
+## Limitaciones
 
-- `notebooks/01_ingesta_y_limpieza.ipynb`
-- `notebooks/02_integracion.ipynb`
-- `notebooks/03_indices_y_features.ipynb`
-- `notebooks/04_modelos_y_resultados.ipynb`
-
-Si tienes scripts en `src/`, documenta aquí el comando principal. Ejemplo:
-
-```bash
-python -m src.pipeline --config configs/base.yml
-```
-
----
-
-## Archivos grandes (Git LFS)
-
-Si vas a versionar datasets grandes (CSV/XLSX), habilita Git LFS:
-
-```bash
-git lfs install
-git lfs track "*.csv"
-git lfs track "*.xlsx"
-git add .gitattributes
-git commit -m "Configure Git LFS for datasets"
-```
-
----
-
-## Limitaciones (resumen)
-
-- La interpretación principal es **diagnóstica** (descriptiva/correlacional).
-- Cualquier ejercicio de “impacto” o cambio temporal debe leerse con cautela y depende de supuestos (p. ej., tendencias paralelas en DiD).
-- Diferencias regionales e institucionales pueden estar afectadas por composición, tamaños muestrales y disponibilidad de covariables.
-
----
+- El diseño es descriptivo y correlacional. Los ejercicios posteriores a la reforma de 2019 se interpretan como diagnósticos de inercia institucional, no como estimaciones de impacto.
+- Varias series institucionales tienen cobertura hasta 2022. Para 2023–2024 se arrastra la última observación disponible (LOCF), con análisis de sensibilidad que excluye esos años.
+- El universo se limita a universidades. Los Centros de Formación Técnica y los Institutos Profesionales quedan fuera porque no compiten regularmente en estos concursos.
 
 ## Cómo citar
 
-Si usas este repositorio, cita el proyecto así:
+> Cifuentes, M. (2026). *Análisis de brechas en Ciencia, Tecnología, Conocimiento e Innovación (CTCI) en Chile y propuestas basadas en análisis descriptivo e inferencial* [Trabajo de grado, Magíster en Analítica de Negocios, Universidad de Chile]. https://github.com/MatCif/chile-ctci-gap-analisis
 
-**APA**  
-> Cifuentes, M. (2025). *Chile CTCI Gap Analysis (ANID): Diagnóstico reproducible de brechas* [Repositorio de software]. GitHub.
+## Licencia
 
-**BibTeX**
-```bibtex
-@misc{chile_ctci_gap_analysis,
-  author       = {Matías Cifuentes},
-  title        = {Chile CTCI Gap Analysis (ANID)},
-  year         = {2025},
-  publisher    = {GitHub},
-  howpublished = {Repositorio de software}
-}
-```
-
----
+El código se distribuye bajo licencia MIT. Los datos de `Public Data/` pertenecen a sus respectivas fuentes.
 
 ## Contacto
 
-- Autor: Matías Cifuentes  
-- Email: matcifuent@fen.uchile.cl
-
+Matías Cifuentes · [LinkedIn](https://www.linkedin.com/in/matiascifuentes/)
