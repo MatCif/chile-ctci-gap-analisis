@@ -2,7 +2,7 @@
 
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MatCif/chile-ctci-gap-analisis/blob/main/AFE_Entregable_v2.ipynb)
 
-Código y datos del trabajo de grado *Análisis de brechas en Ciencia, Tecnología, Conocimiento e Innovación (CTCI) en Chile y propuestas basadas en análisis descriptivo e inferencial*, para optar al grado de Magíster en Analítica de Negocios de la Universidad de Chile (Facultad de Economía y Negocios, 2026). Profesor guía: Marcelo Olivares Acuña.
+Código y datos del trabajo de grado *Análisis de brechas en Ciencia, Tecnología, Conocimiento e Innovación (CTCI) en Chile y propuestas basadas en análisis descriptivo e inferencial*, para optar al grado de Magíster en Analítica de Negocios de la Universidad de Chile (Facultad de Economía y Negocios, 2026).
 
 ## Pregunta
 
@@ -88,4 +88,4 @@ El código se distribuye bajo licencia MIT. Los datos de `Public Data/` pertenec
 
 ## Contacto
 
-Matías Cifuentes · [LinkedIn](https://www.linkedin.com/in/matiascifuentes/)
+Matías Cifuentes · [matcifuent@fen.uchile.cl](mailto:matcifuent@fen.uchile.cl) · [LinkedIn](https://www.linkedin.com/in/matiascifuentes/)
