@@ -13,8 +13,8 @@ El análisis integra microdatos de postulaciones y proyectos adjudicados de ANID
 ## Hallazgos principales
 
 - **Capacidad institucional:** es el factor que más pesa. En la descomposición de Mundlak, la capacidad histórica de cada institución se asocia fuertemente a los montos adjudicados (β ≈ 1,53, p < 0,001), mientras que las mejoras de un año a otro tienen un efecto pequeño y no significativo (β ≈ 0,11, p > 0,14). El patrón es consistente con dinámicas de ventaja acumulativa ("efecto Mateo").
-- **Territorio:** la ventaja de la Región Metropolitana pierde significancia al controlar por capacidad institucional (el coeficiente baja de 0,326 a 0,050). Aun así, algunas regiones muestran rezagos propios en la probabilidad de adjudicación, como Atacama (≈ −7,4 pp) y Los Lagos (≈ −3,6 pp).
-- **Género:** no se observa una brecha en el total (OR ≈ 0,99, no significativo en cuatro escenarios de robustez). En áreas STEM, las mujeres presentan una menor probabilidad de adjudicación (≈ −4,2 pp, p = 0,028). Entre quienes adjudican, los montos no son menores para las mujeres.
+- **Territorio:** los proyectos de la Región Metropolitana reciben montos 20,9% más altos, pero la diferencia baja a 0,7% y deja de ser significativa al comparar proyectos del mismo año e instrumento. Con controles de capacidad institucional queda en 4,2%, tampoco significativa. Aun así, algunas regiones muestran rezagos propios en la probabilidad de adjudicación, como Atacama (≈ −7,4 pp) y Los Lagos (≈ −3,6 pp).
+- **Género:** no se observa una brecha en la probabilidad de adjudicar, ni en el total (OR ≈ 0,99) ni en áreas STEM (≈ −0,3 pp, p = 0,81). Entre quienes adjudican, los montos no son menores para las mujeres.
 
 Los resultados son asociaciones condicionadas y no efectos causales. El detalle de especificaciones, supuestos y pruebas de robustez está en el notebook y en el informe.
 
@@ -77,6 +77,10 @@ Ejecuta el notebook desde la carpeta raíz del repositorio para que encuentre `P
 - El diseño es descriptivo y correlacional. Los ejercicios posteriores a la reforma de 2019 se interpretan como diagnósticos de inercia institucional, no como estimaciones de impacto.
 - Varias series institucionales tienen cobertura hasta 2022. Para 2023–2024 se arrastra la última observación disponible (LOCF), con análisis de sensibilidad que excluye esos años.
 - El universo se limita a universidades. Los Centros de Formación Técnica y los Institutos Profesionales quedan fuera porque no compiten regularmente en estos concursos.
+
+## Corrección (diciembre de 2026)
+
+El informe y la versión anterior reportaban −4,2 pp para las mujeres en áreas STEM. Ese cálculo usaba un área inferida por palabras clave, disponible para 9% de las postulaciones. Con la disciplina original de ANID, la diferencia es de −0,3 pp y no es significativa.
 
 ## Cómo citar
 
